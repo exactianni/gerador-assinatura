@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Assinatura - Exact Sales</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      text-align: center;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h2 {
+      color: #00B5E2;
+      margin-bottom: 20px;
+    }
+
+    input, textarea, button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 80%;
+      max-width: 500px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+
+    button {
+      background: #00B5E2;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #008bb3;
+    }
+
+    #preview {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      color: #000;
+      text-align: left;
+      display: inline-block;
+      border-radius: 10px;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      word-wrap: break-word;
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .copy-info {
+      color: #00B5E2;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Gerador de Assinatura - Exact Sales</h2>
+
+  <input type="text" id="img" placeholder="URL da Imagem (Google Drive)">
+  <input type="text" id="nome" placeholder="Nome">
+  <input type="text" id="cargo" placeholder="Cargo">
+  <input type="text" id="telefone" placeholder="Telefone">
+  <input type="text" id="site" placeholder="Site">
+  <textarea id="obs" placeholder="Observação"></textarea>
+  <input type="text" id="instagram" placeholder="Link Instagram">
+  <input type="text" id="linkedin" placeholder="Link LinkedIn">
+  <input type="text" id="youtube" placeholder="Link YouTube">
+  <input type="text" id="spotify" placeholder="Link Spotify">
+
+  <button onclick="gerar()">Gerar Assinatura</button>
+
+  <div id="preview"></div>
+
+  <div id="resultado"></div>
+  <button id="copiar" style="display:none;" onclick="copiar()">Copiar Código</button>
+  <p id="copyMsg" class="copy-info"></p>
+
+  <script>
+    function gerar() {
+      let img = document.getElementById("img").value;
+      let nome = document.getElementById("nome").value;
+      let cargo = document.getElementById("cargo").value;
+      let telefone = document.getElementById("telefone").value;
+      let site = document.getElementById("site").value;
+      let obs = document.getElementById("obs").value;
+      let instagram = document.getElementById("instagram").value;
+      let linkedin = document.getElementById("linkedin").value;
+      let youtube = document.getElementById("youtube").value;
+      let spotify = document.getElementById("spotify").value;
+
+      let html = `
+      <table style="font-family: Arial, sans-serif; color:#000;">
+        <tr>
+          <td style="padding:10px;">
+            <img src="${img}" width="100" style="border-radius:50%;">
+          </td>
+          <td style="padding:10px;">
+            <strong>${nome}</strong><br>
+            ${cargo}<br>
+            📞 ${telefone}<br>
+            🌐 <a href="${site}" target="_blank">${site}</a><br>
+            <p>${obs}</p>
+            <div>
+              ${instagram ? `<a href="${instagram}" target="_blank">Instagram</a> | ` : ""}
+              ${linkedin ? `<a href="${linkedin}" target="_blank">LinkedIn</a> | ` : ""}
+              ${youtube ? `<a href="${youtube}" target="_blank">YouTube</a> | ` : ""}
+              ${spotify ? `<a href="${spotify}" target="_blank">Spotify</a>` : ""}
+            </div>
+          </td>
+        </tr>
+      </table>`;
+
+      document.getElementById("preview").innerHTML = html;
+      document.getElementById("resultado").innerText = html;
+      document.getElementById("copiar").style.display = "inline-block";
+    }
+
+    function copiar() {
+      let code = document.getElementById("resultado").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        document.getElementById("copyMsg").innerText = "✅ Código copiado com sucesso!";
+      });
+    }
+  </script>
+</body>
+</html>
